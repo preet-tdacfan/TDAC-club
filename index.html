@@ -1,0 +1,2381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#28134d">
+
+<title>The Amazing Digital Hangout</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --purple: #7136bd;
+  --deep: #28134d;
+  --pink: #ed80bb;
+  --light: #f5efff;
+  --white: #ffffff;
+  --text: #33234c;
+  --shadow: 0 12px 35px #25104b18;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f8f5ff;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px 5%;
+  background: #28134df2;
+  color: white;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: #ffb8e0;
+}
+
+.hero {
+  min-height: 470px;
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(135deg, #28134deF, #7136bde0, #d84b8cdd),
+    url("images/circus-background.webp") center/cover;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  margin: 0 0 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 22px;
+  background: linear-gradient(135deg, #7136bd, #b34ce8);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.btn-light {
+  background: white;
+  color: var(--purple);
+}
+
+section.content-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 22px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #786a8d;
+  line-height: 1.7;
+}
+
+.welcome-strip {
+  text-align: center;
+  background: #eee3ff;
+  padding: 22px;
+  color: var(--purple);
+  font-weight: bold;
+}
+
+.search-box {
+  display: flex;
+  max-width: 650px;
+  margin: 25px auto;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid #dfd0f5;
+  border-radius: 12px;
+  outline: none;
+}
+
+.character-grid,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.character-card,
+.info-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: .2s;
+}
+
+.character-card:hover,
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.character-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.character-card:hover {
+  border-color: #b88ae9;
+}
+
+.character-card img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  padding: 12px;
+  background: linear-gradient(145deg, #eee2ff, #d9c6ff);
+}
+
+.character-card h3 {
+  margin: 15px 15px 5px;
+  color: var(--purple);
+  font-size: 22px;
+}
+
+.character-card p {
+  margin: 0 15px 18px;
+  color: #81718f;
+}
+
+.info-card {
+  padding: 23px;
+}
+
+.info-card h3 {
+  color: var(--purple);
+  margin-top: 0;
+}
+
+.info-card p,
+.info-card li {
+  line-height: 1.7;
+}
+
+.info-card ul {
+  padding-left: 20px;
+}
+
+.character-profile {
+  display: none;
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+}
+
+.character-profile.active {
+  display: block;
+}
+
+.profile-top {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.profile-image {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  border-radius: 20px;
+  padding: 10px;
+  background: linear-gradient(145deg, #eee2ff, #d9c6ff);
+}
+
+.profile-info h1 {
+  color: var(--purple);
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+.character-tag {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #eee2ff;
+  color: var(--purple);
+  font-weight: bold;
+}
+
+.profile-info p,
+.profile-section p,
+.profile-section li {
+  line-height: 1.8;
+}
+
+.profile-section {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 17px;
+  background: #faf7ff;
+}
+
+.profile-section h2 {
+  color: var(--purple);
+  margin-top: 0;
+}
+
+.profile-section li {
+  margin-bottom: 9px;
+}
+
+.fact-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.quote-card {
+  padding: 20px;
+  background: #f1e7ff;
+  border-left: 5px solid #923ee0;
+  border-radius: 12px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.back-button {
+  margin-top: 25px;
+}
+
+.episode-number {
+  color: #a16ad5;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 15px;
+  background: #eee2ff;
+  color: #7136bd;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.poll-option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 13px;
+  border: 2px solid #e4d7f7;
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+  color: var(--text);
+}
+
+.poll-option:hover {
+  background: #f2e8ff;
+}
+
+#pollResults {
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+.bubble-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+}
+
+.bubble-button {
+  width: 65px;
+  height: 65px;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: #7136bd;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: var(--shadow);
+}
+
+.bubble-panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 78px;
+  width: 310px;
+  max-width: calc(100vw - 40px);
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.bubble-panel.open {
+  display: block;
+}
+
+.bubble-header {
+  padding: 16px;
+  background: var(--purple);
+  color: white;
+  font-weight: bold;
+}
+
+.bubble-message {
+  padding: 18px;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.bubble-actions {
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+.bubble-actions button {
+  width: 100%;
+  margin: 5px 0;
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--deep);
+  color: white;
+  line-height: 1.8;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ACCOUNT, ADMIN AND COMMUNITY CHAT */
+.account-section { max-width: 900px !important; }
+.account-panel, .chat-panel { background:#fff; border-radius:22px; padding:24px; box-shadow:var(--shadow); }
+.account-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.account-panel input, .chat-compose input { width:100%; min-width:0; padding:13px; border:2px solid #dfd0f5; border-radius:11px; margin:6px 0 12px; }
+.account-panel label { display:block; font-weight:bold; color:var(--purple); }
+.account-status { padding:12px; border-radius:12px; background:#f3edff; line-height:1.6; margin:12px 0; }
+#adminPanel { margin-top:18px; }
+.member-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 0; border-bottom:1px solid #eee; }
+.chat-messages { height:360px; overflow-y:auto; background:#faf7ff; border:1px solid #eadcfb; border-radius:14px; padding:14px; }
+.chat-message { background:white; padding:10px 13px; border-radius:12px; margin:9px 0; box-shadow:0 3px 12px #25104b0d; overflow-wrap:anywhere; }
+.chat-message strong { color:var(--purple); }
+.chat-message small { color:#897c99; margin-left:8px; }
+.chat-compose { display:flex; gap:9px; margin-top:12px; }
+.chat-compose input { flex:1; margin:0; }
+.danger-btn { background:#a93655; }
+.bubble-button { font-size:0; overflow:hidden; padding:0; }
+.bubble-button img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+@media(max-width:600px) { .chat-compose { flex-direction:column; } .chat-messages {height:300px;} }
+
+@media(max-width: 750px) {
+  .profile-top {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-image {
+    height: 330px;
+  }
+
+  .profile-info h1 {
+    font-size: 38px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <a class="logo" href="#home">THE AMAZING DIGITAL HANGOUT</a>
+
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#characters">Characters</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#sideshow">Sideshow</a>
+    <a href="#games">Games</a>
+    <a href="#fan-zone">Fan Zone</a>
+    <a href="#news">News</a>
+    <a href="#account">Sign In</a>
+    <a href="#community-chat">Chat</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<header class="hero" id="home">
+  <h1>Welcome to the Digital Circus!</h1>
+  <p>
+    Step inside the Amazing Digital Hangout.
+    Explore the characters, discover the episodes,
+    play games, share theories and learn about the strange
+    world of the Digital Circus.
+  </p>
+
+  <div class="hero-buttons">
+    <a class="btn btn-light" href="#characters">Meet the Characters</a>
+    <a class="btn" href="#episodes">Explore Episodes</a>
+  </div>
+</header>
+
+<div class="welcome-strip">
+  Your unofficial fan-made home for The Amazing Digital Circus.
+</div>
+
+<!-- SEARCH -->
+<section class="content-section" id="search">
+  <div class="section-heading">
+    <h2>Search the Hangout</h2>
+    <p>Find characters, episodes and other circus information.</p>
+  </div>
+
+  <div class="search-box">
+    <input id="siteSearch" type="search"
+      placeholder="Search Pomni, Jax, episodes, Caine...">
+    <button class="btn" id="searchButton">Search</button>
+  </div>
+
+  <div id="searchResults" class="card-grid"></div>
+</section>
+
+<!-- CHARACTERS -->
+<section class="content-section" id="characters">
+  <div class="section-heading">
+    <h2>Meet the Characters</h2>
+    <p>Explore the residents and unusual personalities of the circus.</p>
+  </div>
+
+  <div id="characterGrid" class="character-grid"></div>
+</section>
+
+<!-- CHARACTER PROFILE VIEWER -->
+<section id="profileArea" class="content-section hidden">
+  <button class="btn back-button" id="backToCharacters">
+    Back to Characters
+  </button>
+
+  <article class="character-profile active">
+    <div class="profile-top">
+      <img id="profileImage" class="profile-image" src=""
+        alt="Character portrait">
+
+      <div class="profile-info">
+        <span class="character-tag" id="profileTag"></span>
+        <h1 id="profileName"></h1>
+        <div id="profileBasic"></div>
+      </div>
+    </div>
+
+    <div id="profileSections"></div>
+
+    <button class="btn back-button" id="backToCharacters2">
+      Back to the Character Collection
+    </button>
+  </article>
+</section>
+
+<!-- EPISODES -->
+<section class="content-section" id="episodes">
+  <div class="section-heading">
+    <h2>Episode Guide</h2>
+    <p>Explore the nine main-series episodes in release order.</p>
+  </div>
+
+  <div class="card-grid" id="episodeGrid"></div>
+</section>
+
+<!-- SIDESHOW -->
+<section class="content-section" id="sideshow">
+  <div class="section-heading">
+    <h2>Digital Circus: Sideshow</h2>
+    <p>
+      A seven-episode mini-series featuring additional adventures
+      with the circus gang.
+    </p>
+  </div>
+
+  <div class="card-grid" id="sideshowGrid"></div>
+</section>
+
+<!-- GAMES -->
+<section class="content-section" id="games">
+  <div class="section-heading">
+    <h2>Games and Activities</h2>
+    <p>Take a break from exploring and test your circus knowledge.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>Character Quiz</h3>
+      <p>Test how well you know the circus residents.</p>
+      <button class="btn" onclick="startQuiz()">Play Quiz</button>
+      <p id="quizResult"></p>
+    </div>
+
+    <div class="info-card">
+      <h3>Random Character</h3>
+      <p>Let the circus choose a character for you.</p>
+      <button class="btn" onclick="randomCharacter()">Choose Character</button>
+      <p id="randomResult"></p>
+    </div>
+
+    <div class="info-card">
+      <h3>Episode Challenge</h3>
+      <p>Can you remember the names of the main episodes?</p>
+      <button class="btn" onclick="episodeChallenge()">Challenge Me</button>
+      <p id="episodeResult"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAN ZONE -->
+<section class="content-section" id="fan-zone">
+  <div class="section-heading">
+    <h2>Fan Zone</h2>
+    <p>A place for fan creativity, discussions and theories.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>Fan Art Gallery</h3>
+      <p>
+        A future collection of fan-made artwork.
+        Add your own artwork collection here as the site grows.
+      </p>
+      <span class="status">Gallery coming soon</span>
+    </div>
+
+    <div class="info-card">
+      <h3>Fan Theories</h3>
+      <p>
+        Explore ideas about the circus, its history,
+        the characters and the mysteries of the digital world.
+      </p>
+      <p>
+        Remember: fan theories are not confirmed canon.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>Community Poll</h3>
+      <p>Who is your favorite circus character?</p>
+
+      <button class="poll-option" onclick="vote('Pomni')">Pomni</button>
+      <button class="poll-option" onclick="vote('Jax')">Jax</button>
+      <button class="poll-option" onclick="vote('Ragatha')">Ragatha</button>
+      <button class="poll-option" onclick="vote('Gangle')">Gangle</button>
+      <button class="poll-option" onclick="vote('Kinger')">Kinger</button>
+      <button class="poll-option" onclick="vote('Zooble')">Zooble</button>
+      <button class="poll-option" onclick="vote('Caine')">Caine</button>
+      <button class="poll-option" onclick="vote('Bubble')">Bubble</button>
+
+      <p id="pollResults"></p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="content-section" id="news">
+  <div class="section-heading">
+    <h2>News and Announcements</h2>
+    <p>Updates about the fan website and the Digital Circus.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <span class="episode-number">WEBSITE NEWS</span>
+      <h3>Welcome to the Hangout</h3>
+      <p>
+        The Amazing Digital Hangout is a fan-made project
+        created to celebrate the series and its characters.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <span class="episode-number">SERIES NEWS</span>
+      <h3>Sideshow</h3>
+      <p>
+        The official Sideshow mini-series began with
+        The Train One on December 11, 2026.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ENCYCLOPEDIA -->
+<section class="content-section" id="encyclopedia">
+  <div class="section-heading">
+    <h2>Digital Circus Encyclopedia</h2>
+    <p>Learn about important terms and concepts from the series.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>The Digital Circus</h3>
+      <p>The strange virtual environment where the residents are trapped.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Abstraction</h3>
+      <p>A frightening transformation associated with a resident losing their sense of self.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Caine's Adventures</h3>
+      <p>The unusual activities and scenarios organized by the circus ringmaster.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>The Void</h3>
+      <p>A mysterious area beyond the familiar circus environment.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>NPCs</h3>
+      <p>Digital characters who appear during adventures, including characters such as Gummigoo.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>The Circus Residents</h3>
+      <p>The main group of characters who live inside the digital environment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT AND OWNER / ADMIN CONTROLS -->
+<section class="content-section account-section" id="account">
+  <div class="section-heading">
+    <h2>Hangout Account</h2>
+    <p>Create an account or sign in to join the community. The owner account is reserved for fnaffan20171@gmail.com.</p>
+  </div>
+  <div class="account-panel">
+    <div id="accountSignedOut">
+      <div class="account-grid">
+        <div>
+          <h3>Create an account</h3>
+          <label for="signUpName">Display name</label>
+          <input id="signUpName" maxlength="30" autocomplete="nickname" placeholder="Your display name">
+          <label for="signUpEmail">Email</label>
+          <input id="signUpEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          <label for="signUpPassword">Password</label>
+          <input id="signUpPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+          <button class="btn" id="signUpButton" type="button">Create Account</button>
+        </div>
+        <div>
+          <h3>Welcome back!</h3>
+          <label for="signInEmail">Email</label>
+          <input id="signInEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          <label for="signInPassword">Password</label>
+          <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Your password">
+          <button class="btn" id="signInButton" type="button">Sign In</button>
+        </div>
+      </div>
+    </div>
+    <div id="accountSignedIn" class="hidden">
+      <h3 id="accountWelcome">Welcome!</h3>
+      <p id="accountRole"></p>
+      <button class="btn danger-btn" id="signOutButton" type="button">Sign Out</button>
+      <div id="adminPanel" class="hidden">
+        <h3>Owner / Admin Control Room</h3>
+        <p>Only the owner can change member roles. Admins can help moderate the community.</p>
+        <div id="memberList">Loading members...</div>
+      </div>
+    </div>
+    <div id="accountStatus" class="account-status" role="status" aria-live="polite">Connect to the Hangout to sign in.</div>
+  </div>
+</section>
+
+<!-- COMMUNITY CHAT -->
+<section class="content-section" id="community-chat">
+  <div class="section-heading">
+    <h2>Community Chat</h2>
+    <p>Talk with other circus fans. Please be kind and don't share private information.</p>
+  </div>
+  <div class="chat-panel">
+    <div id="chatMessages" class="chat-messages" aria-live="polite"><p>Sign in to load community chat.</p></div>
+    <form id="chatForm" class="chat-compose">
+      <input id="chatInput" maxlength="500" placeholder="Write a message..." autocomplete="off" aria-label="Chat message">
+      <button class="btn" id="sendChatButton" type="submit">Send</button>
+    </form>
+    <p id="chatStatus" aria-live="polite">You must be signed in to chat.</p>
+  </div>
+</section>
+
+<!-- BUBBLE -->
+<div class="bubble-widget" id="bubbleAssistant">
+  <div class="bubble-panel" id="bubblePanel">
+    <div class="bubble-header">Bubble's Help Desk</div>
+
+    <div class="bubble-message" id="bubbleMessage">
+      HELLO! I AM BUBBLE! What do you want to explore?
+    </div>
+
+    <div class="bubble-actions">
+      <button class="btn" onclick="bubbleReply('characters')">
+        Characters
+      </button>
+      <button class="btn" onclick="bubbleReply('episodes')">
+        Episodes
+      </button>
+      <button class="btn" onclick="bubbleReply('sideshow')">
+        Sideshow
+      </button>
+      <button class="btn" onclick="bubbleReply('random')">
+        Surprise me!
+      </button>
+    </div>
+  </div>
+
+  <button class="bubble-button" id="bubbleButton"
+    aria-label="Open Bubble assistant"><img src="images/bubble.jpg" alt="Bubble"></button>
+</div>
+
+<footer>
+  <h2>The Amazing Digital Hangout</h2>
+  <p>An unofficial fan-made website.</p>
+  <p>
+    The Amazing Digital Circus and its characters belong to
+    their respective creators and rights holders.
+  </p>
+  <p>Made by a fan, for fans.</p>
+</footer>
+
+<script>
+/* =========================================================
+   CHARACTER INFORMATION
+   All character profiles live inside this index.html file.
+   ========================================================= */
+
+const characters = {
+
+pomni: {
+  name: "Pomni",
+  tag: "THE JESTER",
+  image: "images/pomni.jpg",
+  color: "#d84b55",
+  type: "Human consciousness in a digital jester avatar",
+  voiceActor: "Lizzie Freeman",
+
+  about: `
+    Pomni is the central character of The Amazing Digital Circus.
+    She is a human who becomes trapped inside a strange digital
+    world and wakes up in the form of a colorful jester.
+
+    She arrives with no understanding of where she is, who the
+    other residents are, or how to escape. Her experiences slowly
+    change how she sees the circus and the people trapped inside it.
+  `,
+
+  appearance: `
+    Pomni has a small cartoon-like body and a large head.
+    Her outfit resembles a traditional jester costume.
+
+    Her clothing features red and blue sections, a white collar,
+    striped sleeves and a jester hat with two points and bells.
+
+    Her eyes have distinctive red and blue coloring, and her
+    expressions often change dramatically.
+  `,
+
+  personality: `
+    Pomni is anxious, curious, observant and compassionate.
+
+    At first, she is overwhelmed by the circus and desperately
+    wants to escape. She has difficulty accepting her situation
+    and does not always trust what Caine tells her.
+
+    She also shows empathy and courage, particularly when she
+    begins to understand the other residents.
+  `,
+
+  background: `
+    Before becoming Pomni, she was a human being in the real world.
+
+    After entering the digital environment, she receives a
+    jester-like avatar and becomes one of the circus residents.
+
+    Her original identity and the nature of the digital world
+    are important mysteries throughout the series.
+  `,
+
+  strengths: [
+    "Empathy for other people",
+    "Curiosity and observation",
+    "Willingness to help others",
+    "Determination during difficult situations",
+    "Ability to question what she is told"
+  ],
+
+  fears: [
+    "Being trapped forever",
+    "Losing her sense of identity",
+    "Not knowing what is real",
+    "The possibility of abstraction",
+    "Being unable to help the other residents"
+  ],
+
+  struggles: [
+    "Anxiety about her situation",
+    "Difficulty trusting the circus",
+    "Feeling overwhelmed by unexpected adventures",
+    "Trying to understand her own identity"
+  ],
+
+  facts: [
+    "Pomni is the main character of the series.",
+    "Her digital avatar resembles a jester.",
+    "Her voice is performed by Lizzie Freeman.",
+    "She is the newest arrival among the original circus residents.",
+    "Her name is assigned after she arrives in the circus."
+  ],
+
+  relationships: [
+    ["Jax", "Jax frequently teases Pomni. Their interactions develop throughout the series."],
+    ["Ragatha", "Ragatha tries to welcome Pomni and help her adjust to circus life."],
+    ["Gangle", "They are fellow residents who experience the circus adventures together."],
+    ["Kinger", "Pomni and Kinger share an important adventure in Mildenhall Manor."],
+    ["Zooble", "They are fellow residents, and both have frustrations with the circus."],
+    ["Caine", "Caine is the ringmaster and AI who organizes the adventures."],
+    ["Bubble", "Bubble is Caine's unusual companion."],
+    ["Kaufmo", "Kaufmo is a former resident whose fate is one of Pomni's earliest frightening discoveries."],
+    ["Gummigoo", "Pomni meets Gummigoo during the candy kingdom adventure."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Her first arrival in the Digital Circus.",
+    "Discovering that the exit is not a simple way home.",
+    "Meeting Gummigoo during the candy kingdom adventure.",
+    "Exploring Mildenhall Manor with Kinger.",
+    "Her developing connection with the other residents."
+  ],
+
+  quote: "Pomni's story explores identity, uncertainty, empathy and the search for a way home.",
+
+  theory: "Ideas about Pomni's original identity and the nature of the digital world are fan theories unless directly confirmed by the series."
+},
+
+jax: {
+  name: "Jax",
+  tag: "THE PURPLE RABBIT",
+  image: "images/jax.jpg",
+  color: "#923ee0",
+  type: "Digital cartoon rabbit",
+  voiceActor: "Michael Kovach",
+
+  about: `
+    Jax is one of the main residents of the Amazing Digital Circus.
+    He is a purple cartoon rabbit known for his mischievous behavior,
+    sarcastic comments and tendency to cause trouble.
+
+    He frequently teases the other residents and enjoys getting
+    reactions from them. His behavior can make him difficult to trust.
+  `,
+
+  appearance: `
+    Jax is a tall, purple anthropomorphic rabbit.
+    He has long ears, a wide mischievous grin, large eyes,
+    and a cartoon-like design.
+
+    His appearance is simple but very recognizable,
+    with a strong purple color scheme.
+  `,
+
+  personality: `
+    Jax is sarcastic, mischievous, playful and often selfish.
+    He enjoys pranks and frequently treats serious situations
+    as opportunities for jokes.
+
+    His behavior can be cruel or insensitive, especially when
+    other characters are frightened or upset.
+
+    Later episodes reveal more complicated aspects of his
+    behavior and relationships.
+  `,
+
+  background: `
+    Jax is one of the human residents trapped in the Digital Circus.
+    Like the other residents, his original human identity is not
+    fully known to the audience.
+
+    He has been in the circus longer than Pomni and is familiar
+    with many of its routines and dangers.
+  `,
+
+  strengths: [
+    "Quick reactions",
+    "Confidence",
+    "Resourcefulness",
+    "Ability to adapt to strange adventures"
+  ],
+
+  fears: [
+    "His deeper fears are not fully established",
+    "The series gradually reveals more complicated emotional details"
+  ],
+
+  struggles: [
+    "Difficulty showing vulnerability",
+    "Insensitive behavior toward others",
+    "His complicated relationships with the residents"
+  ],
+
+  facts: [
+    "Jax is a purple cartoon rabbit.",
+    "His voice actor is Michael Kovach.",
+    "He enjoys pranks and sarcastic humor.",
+    "He is one of the original circus residents.",
+    "He frequently teases the other characters."
+  ],
+
+  relationships: [
+    ["Pomni", "Jax often teases Pomni. Their relationship receives more attention in later episodes."],
+    ["Ragatha", "Jax frequently annoys Ragatha with his behavior."],
+    ["Gangle", "Jax often picks on Gangle, including her comedy mask."],
+    ["Kinger", "They are fellow residents who have spent a long time in the circus."],
+    ["Zooble", "Zooble often becomes frustrated with Jax."],
+    ["Caine", "Jax participates in Caine's adventures, although he does not always take them seriously."],
+    ["Bubble", "Bubble is another presence in the circus."],
+    ["Kaufmo", "Kaufmo was another resident of the circus."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "His introduction as one of the circus residents.",
+    "His repeated pranks on the other residents.",
+    "His role in the suggestion-box adventures.",
+    "His interactions with Pomni in Episode 5.",
+    "His later character development."
+  ],
+
+  quote: "Jax is often the source of trouble, sarcasm and chaos in the circus.",
+
+  theory: "Fan interpretations of Jax's behavior and hidden feelings should be kept separate from confirmed story details."
+},
+
+ragatha: {
+  name: "Ragatha",
+  tag: "THE RAG DOLL",
+  image: "images/ragatha.jpg",
+  color: "#df668c",
+  type: "Digital rag-doll character",
+  voiceActor: "Amanda Hufford",
+
+  about: `
+    Ragatha is one of the main residents of the Digital Circus.
+    She is a rag-doll character who often tries to remain positive
+    and help the other residents.
+
+    When Pomni arrives, Ragatha attempts to welcome her and
+    explain the strange world around them.
+  `,
+
+  appearance: `
+    Ragatha has the appearance of a handmade rag doll.
+    She has red yarn-like hair, button-like features,
+    a stitched design and a long doll-like body.
+
+    Her outfit and appearance use warm colors,
+    especially red, pink and blue.
+  `,
+
+  personality: `
+    Ragatha is generally kind, patient and encouraging.
+    She often tries to make difficult situations easier
+    for the other residents.
+
+    However, maintaining a positive attitude can be difficult.
+    She has her own fears, frustrations and emotional struggles.
+  `,
+
+  background: `
+    Ragatha is one of the human residents trapped in the circus.
+    She has been there longer than Pomni and has experience
+    with Caine's adventures and the strange rules of the world.
+  `,
+
+  strengths: [
+    "Kindness",
+    "Patience",
+    "Encouraging others",
+    "Trying to keep the group together"
+  ],
+
+  fears: [
+    "The dangers of the circus",
+    "Losing the people around her",
+    "The emotional strain of living in the digital world"
+  ],
+
+  struggles: [
+    "Trying to stay positive",
+    "Hiding her own frustration",
+    "Dealing with difficult relationships"
+  ],
+
+  facts: [
+    "Ragatha has a rag-doll appearance.",
+    "Her voice actor is Amanda Hufford.",
+    "She is one of the original circus residents.",
+    "She tries to help Pomni adjust to the circus.",
+    "She often attempts to keep the group calm."
+  ],
+
+  relationships: [
+    ["Pomni", "Ragatha tries to welcome Pomni and help her understand the circus."],
+    ["Jax", "Jax frequently annoys Ragatha."],
+    ["Gangle", "They are fellow residents who share many adventures."],
+    ["Kinger", "They have lived in the circus together for a long time."],
+    ["Zooble", "They are fellow residents with different approaches to circus life."],
+    ["Caine", "Ragatha participates in Caine's adventures."],
+    ["Bubble", "Bubble is Caine's companion."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Welcoming Pomni after her arrival.",
+    "Trying to keep the group positive.",
+    "Taking part in the Spudsy's adventure.",
+    "Her interactions with Jax and Gangle.",
+    "Her later emotional development."
+  ],
+
+  quote: "Ragatha often tries to make the best of a difficult situation.",
+
+  theory: "Fan interpretations of Ragatha's optimism and private feelings are theories unless confirmed by the series."
+},
+
+gangle: {
+  name: "Gangle",
+  tag: "THE COMEDY MASK",
+  image: "images/gangle.jpg",
+  color: "#e77bba",
+  type: "Digital ribbon character",
+  voiceActor: "Marissa Lenti",
+
+  about: `
+    Gangle is one of the residents of the Digital Circus.
+    She is made of ribbon-like material and is known for
+    wearing different theatrical masks.
+
+    Her comedy mask and tragedy mask are important parts
+    of her design and how she expresses herself.
+  `,
+
+  appearance: `
+    Gangle has a thin body made from long red ribbons.
+    She wears a white comedy mask and has a separate tragedy mask.
+
+    Her ribbon-like body gives her a very different silhouette
+    from the other circus residents.
+  `,
+
+  personality: `
+    Gangle is sensitive and often emotional.
+    Her comedy mask is associated with a cheerful expression,
+    while her tragedy mask has a sad expression.
+
+    She can become upset when her mask is damaged or taken away.
+    Her experiences show that her emotions are more complicated
+    than her masks might suggest.
+  `,
+
+  background: `
+    Gangle is one of the original residents of the circus.
+    She has been part of the group before Pomni arrives.
+  `,
+
+  strengths: [
+    "Creativity",
+    "Emotional expression",
+    "Ability to participate in group activities"
+  ],
+
+  fears: [
+    "Losing her masks",
+    "Being embarrassed",
+    "Being treated badly by other residents"
+  ],
+
+  struggles: [
+    "Emotional sensitivity",
+    "Dealing with Jax's pranks",
+    "Managing difficult situations"
+  ],
+
+  facts: [
+    "Gangle is made of red ribbons.",
+    "She has comedy and tragedy masks.",
+    "Her voice actor is Marissa Lenti.",
+    "She is one of the original circus residents.",
+    "Her masks are an important part of her character design."
+  ],
+
+  relationships: [
+    ["Pomni", "They are fellow residents who experience the adventures together."],
+    ["Jax", "Jax frequently teases Gangle and interferes with her masks."],
+    ["Ragatha", "They are fellow residents who share group adventures."],
+    ["Kinger", "They have lived in the circus together."],
+    ["Zooble", "They are fellow residents with different personalities."],
+    ["Caine", "Gangle participates in Caine's adventures."],
+    ["Bubble", "Bubble is part of the strange circus environment."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Her introduction as the ribbon character.",
+    "Her comedy mask being damaged.",
+    "Her interactions with Jax.",
+    "Her experiences during the Spudsy's adventure.",
+    "Her changing role in the group."
+  ],
+
+  quote: "Gangle's masks are a visual part of how she expresses different emotions.",
+
+  theory: "The meaning of Gangle's masks and their relationship to her identity are popular subjects for fan discussion."
+},
+
+kinger: {
+  name: "Kinger",
+  tag: "THE CHESS PIECE",
+  image: "images/kinger.jpg",
+  color: "#aaa0e8",
+  type: "Digital chess-piece character",
+  voiceActor: "Sean Chiplock",
+
+  about: `
+    Kinger is one of the longest-standing residents of the circus.
+    His digital avatar resembles a chess king.
+
+    He is often distracted and unpredictable, but there are
+    moments when he demonstrates surprising awareness and insight.
+  `,
+
+  appearance: `
+    Kinger has a large chess-king-shaped body.
+    His design is mainly white, with a crown-like top
+    and a cartoon face.
+
+    His appearance makes him look like a living chess piece.
+  `,
+
+  personality: `
+    Kinger often behaves in a confused, nervous or eccentric way.
+    He can become frightened easily and sometimes seems distracted.
+
+    However, he can also be thoughtful and perceptive.
+    His adventure with Pomni in Mildenhall Manor reveals
+    a more emotional and caring side of his personality.
+  `,
+
+  background: `
+    Kinger is one of the original human residents of the circus.
+    His long time in the digital environment has affected
+    how he behaves and interacts with others.
+  `,
+
+  strengths: [
+    "Unexpected insight",
+    "Experience living in the circus",
+    "Compassion",
+    "Memories and knowledge from his past"
+  ],
+
+  fears: [
+    "Darkness and frightening situations",
+    "The dangers of the circus",
+    "The loss of people important to him"
+  ],
+
+  struggles: [
+    "Confusion",
+    "Memory and attention difficulties",
+    "Coping with the circus environment"
+  ],
+
+  facts: [
+    "Kinger resembles a chess king.",
+    "His voice actor is Sean Chiplock.",
+    "He is one of the original circus residents.",
+    "He has spent a long time in the digital world.",
+    "He shares an important adventure with Pomni in Episode 3."
+  ],
+
+  relationships: [
+    ["Pomni", "They explore Mildenhall Manor together, revealing a thoughtful side of Kinger."],
+    ["Jax", "They are fellow residents who take part in Caine's adventures."],
+    ["Ragatha", "They have lived in the circus together."],
+    ["Gangle", "They share the experience of being circus residents."],
+    ["Zooble", "They are fellow residents."],
+    ["Caine", "Caine organizes the adventures Kinger participates in."],
+    ["Queenie", "Kinger's past and relationship with Queenie are important to his story."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "His introduction as the chess-piece resident.",
+    "His unusual reactions to circus adventures.",
+    "Exploring Mildenhall Manor with Pomni.",
+    "His emotional moments and memories.",
+    "His later story revelations."
+  ],
+
+  quote: "Kinger can be much more thoughtful than his distracted behavior first suggests.",
+
+  theory: "Fan discussions about Kinger's memories and past should be separated from details confirmed by the episodes."
+},
+
+zooble: {
+  name: "Zooble",
+  tag: "THE MIX-AND-MATCH RESIDENT",
+  image: "images/zooble.jpg",
+  color: "#e59b70",
+  type: "Digital assembled toy-like character",
+  voiceActor: "Ashley Nichols",
+
+  about: `
+    Zooble is one of the residents of the Digital Circus.
+    Their avatar is made from mismatched toy-like body parts.
+
+    Zooble is often frustrated by Caine's adventures
+    and does not always want to participate.
+  `,
+
+  appearance: `
+    Zooble has a colorful, assembled appearance.
+    Their body is made from different shapes and pieces,
+    giving them a distinctive mismatched design.
+
+    Their appearance is unusual even by circus standards.
+  `,
+
+  personality: `
+    Zooble is blunt, independent and frequently irritated.
+    They often express dissatisfaction with the circus
+    and are not easily impressed by Caine's activities.
+
+    They can be sarcastic and direct, but their behavior
+    also reflects their own struggles with the digital world.
+  `,
+
+  background: `
+    Zooble is one of the original residents of the circus.
+    Their avatar and relationship with their digital body
+    are important parts of their character.
+  `,
+
+  strengths: [
+    "Independence",
+    "Direct communication",
+    "Standing up for personal boundaries",
+    "Questioning Caine's decisions"
+  ],
+
+  fears: [
+    "Their personal struggles are explored throughout the series",
+    "The dangers and uncertainty of circus life"
+  ],
+
+  struggles: [
+    "Frustration with Caine's adventures",
+    "Discomfort with their digital body",
+    "Feeling disconnected from circus activities"
+  ],
+
+  facts: [
+    "Zooble has a mismatched assembled design.",
+    "Their voice actor is Ashley Nichols.",
+    "They are one of the original circus residents.",
+    "They often avoid Caine's adventures.",
+    "Their body and identity are important parts of their story."
+  ],
+
+  relationships: [
+    ["Pomni", "They are fellow residents who share the circus environment."],
+    ["Jax", "Zooble can become frustrated with Jax's behavior."],
+    ["Ragatha", "They are fellow residents."],
+    ["Gangle", "They take part in the circus group activities."],
+    ["Kinger", "They are fellow residents."],
+    ["Caine", "Zooble is frequently frustrated by Caine and his adventures."],
+    ["Bubble", "Bubble is part of the circus environment."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Their introduction as a circus resident.",
+    "Their reactions to Caine's adventures.",
+    "Their conversations with the other residents.",
+    "Their personal struggles with their digital form.",
+    "Their later character development."
+  ],
+
+  quote: "Zooble is often the most direct person in the room.",
+
+  theory: "Fan interpretations of Zooble's avatar and identity should be labelled as theories."
+},
+
+caine: {
+  name: "Caine",
+  tag: "THE RINGMASTER",
+  image: "images/caine.jpg",
+  color: "#d85d5d",
+  type: "Artificial intelligence ringmaster",
+  voiceActor: "Alex Rochon",
+
+  about: `
+    Caine is the AI ringmaster of the Amazing Digital Circus.
+    He organizes adventures and activities for the residents.
+
+    He has a very energetic personality and often treats
+    the circus as a place for entertainment and games.
+  `,
+
+  appearance: `
+    Caine has a floating set of teeth with eyes inside
+    his mouth and a ringmaster-style outfit.
+
+    His design is theatrical, exaggerated and unusual,
+    fitting his role as the circus host.
+  `,
+
+  personality: `
+    Caine is energetic, theatrical, enthusiastic and unpredictable.
+    He enjoys creating adventures and entertaining the residents.
+
+    However, he does not always understand human emotions
+    or recognize how frightening his activities can be.
+  `,
+
+  background: `
+    Caine is the AI responsible for running the circus environment.
+    He creates adventures and interacts with the residents.
+
+    The series gradually reveals more about the nature
+    and limitations of the digital world.
+  `,
+
+  strengths: [
+    "Creating digital environments",
+    "Organizing adventures",
+    "Controlling many aspects of the circus",
+    "High energy and creativity"
+  ],
+
+  fears: [
+    "His deeper motivations and limitations are explored in the story"
+  ],
+
+  struggles: [
+    "Understanding human emotions",
+    "Recognizing the residents' distress",
+    "Managing the digital environment"
+  ],
+
+  facts: [
+    "Caine is the circus ringmaster.",
+    "He is an artificial intelligence.",
+    "His voice actor is Alex Rochon.",
+    "He creates adventures for the residents.",
+    "Bubble is his unusual companion."
+  ],
+
+  relationships: [
+    ["Pomni", "Pomni often questions Caine and wants to understand the circus."],
+    ["Jax", "Jax takes part in Caine's adventures but often behaves mischievously."],
+    ["Ragatha", "Ragatha participates in the adventures Caine organizes."],
+    ["Gangle", "Gangle is one of the residents Caine organizes activities for."],
+    ["Kinger", "Kinger is one of Caine's circus residents."],
+    ["Zooble", "Zooble frequently expresses frustration with Caine's activities."],
+    ["Bubble", "Bubble is Caine's companion."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Introducing Pomni to the circus.",
+    "Creating the candy kingdom adventure.",
+    "Organizing the Spudsy's adventure.",
+    "Using the suggestion box.",
+    "The major events surrounding the circus's history."
+  ],
+
+  quote: "Caine is the energetic ringmaster responsible for the circus adventures.",
+
+  theory: "Theories about Caine's motives and the limits of his programming should be labelled as fan interpretations."
+},
+
+bubble: {
+  name: "Bubble",
+  tag: "CAINE'S COMPANION",
+  image: "images/bubble.jpg",
+  color: "#74c8e8",
+  type: "Floating bubble-like digital character",
+  voiceActor: "Gooseworx",
+
+  about: `
+    Bubble is a strange floating character who appears
+    alongside Caine in the Digital Circus.
+
+    Bubble has an unusual personality and often makes
+    unexpected comments.
+  `,
+
+  appearance: `
+    Bubble has a round, floating bubble-like body.
+    The design is simple and cartoon-like, making Bubble
+    visually different from the other residents.
+  `,
+
+  personality: `
+    Bubble is unusual, playful and unpredictable.
+    Bubble's comments and appearances often add
+    another layer of absurd humor to the circus.
+  `,
+
+  background: `
+    Bubble appears as part of Caine's circus environment
+    and is closely associated with the ringmaster.
+  `,
+
+  strengths: [
+    "Unusual sense of humor",
+    "Unexpected appearances",
+    "Distinctive personality"
+  ],
+
+  fears: [
+    "The series has not established a detailed list of Bubble's fears."
+  ],
+
+  struggles: [
+    "Bubble's personal history and motivations are not fully explained."
+  ],
+
+  facts: [
+    "Bubble is associated with Caine.",
+    "Bubble has a floating round appearance.",
+    "Bubble appears throughout the circus story.",
+    "Bubble is known for unusual comments."
+  ],
+
+  relationships: [
+    ["Caine", "Bubble is Caine's unusual companion."],
+    ["Pomni", "Bubble is part of the strange environment Pomni encounters."],
+    ["Jax", "They share the circus environment."],
+    ["Ragatha", "They share the circus environment."],
+    ["Gangle", "They share the circus environment."],
+    ["Kinger", "They share the circus environment."],
+    ["Zooble", "They share the circus environment."]
+  ],
+
+  episodes: [
+    "Episode 1 — Pilot",
+    "Episode 2 — Candy Carrier Chaos!",
+    "Episode 3 — The Mystery of Mildenhall Manor",
+    "Episode 4 — Fast Food Masquerade",
+    "Episode 5 — Untitled",
+    "Episode 6 — They All Get Guns",
+    "Episode 7 — Beach Episode",
+    "Episode 8 — hjsakldfhl",
+    "Episode 9 — Remember"
+  ],
+
+  moments: [
+    "Appearing alongside Caine.",
+    "Making unusual comments.",
+    "Adding humor to the circus environment."
+  ],
+
+  quote: "Bubble is one of the circus's strangest and most unpredictable characters.",
+
+  theory: "Bubble's deeper nature and purpose remain subjects for fan discussion."
+}
+
+};
+
+
+/* =========================================================
+   MAIN EPISODE GUIDE
+   ========================================================= */
+
+const episodes = [
+  {
+    number: 1,
+    title: "Pilot",
+    description: "Pomni arrives in the Digital Circus, meets the residents and Caine, and begins searching for an exit."
+  },
+  {
+    number: 2,
+    title: "Candy Carrier Chaos!",
+    description: "The gang visits a candy kingdom. Pomni encounters Gummigoo during the adventure."
+  },
+  {
+    number: 3,
+    title: "The Mystery of Mildenhall Manor",
+    description: "Kinger and Pomni explore a haunted mansion filled with strange encounters."
+  },
+  {
+    number: 4,
+    title: "Fast Food Masquerade",
+    description: "The circus crew spends an adventure working at Spudsy's."
+  },
+  {
+    number: 5,
+    title: "Untitled",
+    description: "Caine uses the suggestion box to create adventures. Pomni and Jax begin to grow closer."
+  },
+  {
+    number: 6,
+    title: "They All Get Guns",
+    description: "The residents take part in a survival-game adventure organized by Caine."
+  },
+  {
+    number: 7,
+    title: "Beach Episode",
+    description: "The group visits a beach while unsettling revelations begin to affect the circus."
+  },
+  {
+    number: 8,
+    title: "hjsakldfhl",
+    description: "Caine's adventure goes spectacularly wrong."
+  },
+  {
+    number: 9,
+    title: "Remember",
+    description: "The cast confronts the truth about the Digital Circus and its history."
+  }
+];
+
+
+/* =========================================================
+   SIDESHOW
+   ========================================================= */
+
+const sideshowEpisodes = [
+  {
+    number: 1,
+    title: "The Train One",
+    description: "The circus gang returns for a train-heist adventure.",
+    status: "Released December 11, 2026"
+  },
+  {
+    number: 2,
+    title: "Episode 2",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  },
+  {
+    number: 3,
+    title: "Episode 3",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  },
+  {
+    number: 4,
+    title: "Episode 4",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  },
+  {
+    number: 5,
+    title: "Episode 5",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  },
+  {
+    number: 6,
+    title: "Episode 6",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  },
+  {
+    number: 7,
+    title: "Episode 7",
+    description: "Details will be added after the episode is released and verified.",
+    status: "Awaiting release"
+  }
+];
+
+
+/* =========================================================
+   RENDER CHARACTER CARDS
+   ========================================================= */
+
+const characterGrid = document.getElementById("characterGrid");
+
+function renderCharacters() {
+  characterGrid.innerHTML = "";
+
+  Object.keys(characters).forEach(key => {
+    const character = characters[key];
+
+    const card = document.createElement("article");
+    card.className = "character-card";
+
+    card.innerHTML = `
+      <img src="${character.image}" alt="${character.name}">
+      <h3>${character.name}</h3>
+      <p>${character.tag}</p>
+    `;
+
+    card.addEventListener("click", () => openCharacter(key));
+    characterGrid.appendChild(card);
+  });
+}
+
+
+/* =========================================================
+   OPEN A CHARACTER PROFILE
+   ========================================================= */
+
+function openCharacter(key) {
+  const character = characters[key];
+
+  if (!character) return;
+
+  document.getElementById("profileArea").classList.remove("hidden");
+  document.getElementById("characters").scrollIntoView();
+
+  document.getElementById("profileImage").src = character.image;
+  document.getElementById("profileImage").alt = character.name;
+
+  document.getElementById("profileName").textContent = character.name;
+  document.getElementById("profileTag").textContent = character.tag;
+
+  document.getElementById("profileBasic").innerHTML = `
+    <p><strong>Character Type:</strong> ${character.type}</p>
+    <p><strong>Voice Actor:</strong> ${character.voiceActor}</p>
+  `;
+
+  const sections = document.getElementById("profileSections");
+
+  function makeList(items) {
+    return `<ul>${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
+  }
+
+  function makeRelationships(items) {
+    return `<ul>${items.map(item =>
+      `<li><strong>${item[0]}:</strong> ${item[1]}</li>`
+    ).join("")}</ul>`;
+  }
+
+  sections.innerHTML = `
+    <div class="profile-section">
+      <h2>About ${character.name}</h2>
+      <p>${character.about}</p>
+    </div>
+
+    <div class="profile-section">
+      <h2>Appearance</h2>
+      <p>${character.appearance}</p>
+    </div>
+
+    <div class="profile-section">
+      <h2>Personality</h2>
+      <p>${character.personality}</p>
+    </div>
+
+    <div class="profile-section">
+      <h2>Background</h2>
+      <p>${character.background}</p>
+    </div>
+
+    <div class="profile-section">
+      <h2>Strengths</h2>
+      ${makeList(character.strengths)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Fears and Concerns</h2>
+      ${makeList(character.fears)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Personal Struggles</h2>
+      ${makeList(character.struggles)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Character Facts</h2>
+      <div class="fact-card">
+        ${makeList(character.facts)}
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <h2>Relationships</h2>
+      ${makeRelationships(character.relationships)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Episode Appearances</h2>
+      ${makeList(character.episodes)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Memorable Moments</h2>
+      ${makeList(character.moments)}
+    </div>
+
+    <div class="profile-section">
+      <h2>Character Note</h2>
+      <div class="quote-card">${character.quote}</div>
+    </div>
+
+    <div class="profile-section">
+      <h2>Fan Theories</h2>
+      <p>${character.theory}</p>
+    </div>
+
+    <div class="profile-section">
+      <h2>Canon and Spoiler Notice</h2>
+      <p>
+        This profile discusses the main series. Some story details
+        may contain spoilers. Fan theories are not confirmed facts.
+      </p>
+    </div>
+  `;
+
+  history.replaceState(null, "", "#character-" + key);
+}
+
+function closeCharacter() {
+  document.getElementById("profileArea").classList.add("hidden");
+  document.getElementById("characters").scrollIntoView();
+  history.replaceState(null, "", "#characters");
+}
+
+document.getElementById("backToCharacters")
+  .addEventListener("click", closeCharacter);
+
+document.getElementById("backToCharacters2")
+  .addEventListener("click", closeCharacter);
+
+
+/* =========================================================
+   RENDER EPISODES
+   ========================================================= */
+
+function renderEpisodes() {
+  const grid = document.getElementById("episodeGrid");
+
+  grid.innerHTML = episodes.map(episode => `
+    <article class="info-card">
+      <span class="episode-number">EPISODE ${episode.number}</span>
+      <h3>${episode.title}</h3>
+      <p>${episode.description}</p>
+      <span class="status">Main Series</span>
+    </article>
+  `).join("");
+}
+
+
+/* =========================================================
+   RENDER SIDESHOW
+   ========================================================= */
+
+function renderSideshow() {
+  const grid = document.getElementById("sideshowGrid");
+
+  grid.innerHTML = sideshowEpisodes.map(episode => `
+    <article class="info-card">
+      <span class="episode-number">SIDESHOW EPISODE ${episode.number}</span>
+      <h3>${episode.title}</h3>
+      <p>${episode.description}</p>
+      <span class="status">${episode.status}</span>
+    </article>
+  `).join("");
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+function searchSite() {
+  const query = document.getElementById("siteSearch")
+    .value.toLowerCase().trim();
+
+  const results = document.getElementById("searchResults");
+  results.innerHTML = "";
+
+  if (!query) {
+    results.innerHTML = "<p>Please type something to search for.</p>";
+    return;
+  }
+
+  let found = 0;
+
+  Object.keys(characters).forEach(key => {
+    const character = characters[key];
+
+    const searchable = (
+      character.name + " " +
+      character.tag + " " +
+      character.about + " " +
+      character.personality
+    ).toLowerCase();
+
+    if (searchable.includes(query)) {
+      found++;
+
+      const card = document.createElement("div");
+      card.className = "info-card";
+      card.innerHTML = `
+        <h3>${character.name}</h3>
+        <p>${character.tag}</p>
+        <button class="btn">Open Profile</button>
+      `;
+
+      card.querySelector("button").addEventListener("click", () => {
+        openCharacter(key);
+      });
+
+      results.appendChild(card);
+    }
+  });
+
+  episodes.forEach(episode => {
+    if ((episode.title + " " + episode.description)
+      .toLowerCase().includes(query)) {
+
+      found++;
+
+      const card = document.createElement("div");
+      card.className = "info-card";
+      card.innerHTML = `
+        <h3>Episode ${episode.number}: ${episode.title}</h3>
+        <p>${episode.description}</p>
+        <a class="btn" href="#episodes">View Episodes</a>
+      `;
+
+      results.appendChild(card);
+    }
+  });
+
+  if (found === 0) {
+    results.innerHTML = "<p>No results found. Try another search.</p>";
+  }
+}
+
+document.getElementById("searchButton")
+  .addEventListener("click", searchSite);
+
+document.getElementById("siteSearch")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") searchSite();
+  });
+
+
+/* =========================================================
+   GAMES
+   ========================================================= */
+
+function startQuiz() {
+  const questions = [
+    {
+      question: "Which character is the jester?",
+      answer: "Pomni"
+    },
+    {
+      question: "Which character is a purple rabbit?",
+      answer: "Jax"
+    },
+    {
+      question: "Which character resembles a chess king?",
+      answer: "Kinger"
+    },
+    {
+      question: "Who is the circus ringmaster?",
+      answer: "Caine"
+    },
+    {
+      question: "Which character uses comedy and tragedy masks?",
+      answer: "Gangle"
+    }
+  ];
+
+  const question = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  const answer = prompt(question.question);
+
+  if (answer === null) return;
+
+  document.getElementById("quizResult").textContent =
+    answer.trim().toLowerCase() === question.answer.toLowerCase()
+      ? "Correct! Great job!"
+      : "Not quite! The answer is " + question.answer + ".";
+}
+
+function randomCharacter() {
+  const names = Object.keys(characters);
+  const key = names[Math.floor(Math.random() * names.length)];
+
+  document.getElementById("randomResult").textContent =
+    "The circus chose " + characters[key].name + "!";
+
+  openCharacter(key);
+}
+
+function episodeChallenge() {
+  const episode = episodes[
+    Math.floor(Math.random() * episodes.length)
+  ];
+
+  document.getElementById("episodeResult").textContent =
+    "Challenge: What happens in Episode " +
+    episode.number + " — " + episode.title + "?";
+}
+
+
+/* =========================================================
+   COMMUNITY POLL
+   ========================================================= */
+
+function vote(name) {
+  const results = document.getElementById("pollResults");
+
+  try {
+    const votes = JSON.parse(localStorage.getItem("circusVotes") || "{}");
+
+    votes[name] = (votes[name] || 0) + 1;
+
+    localStorage.setItem("circusVotes", JSON.stringify(votes));
+
+    const total = Object.values(votes)
+      .reduce((sum, value) => sum + value, 0);
+
+    const count = votes[name];
+
+    results.textContent =
+      "Your vote for " + name + " was recorded! " +
+      "That character has " + count + " of " + total +
+      " votes on this browser.";
+  } catch {
+    results.textContent = "Your vote could not be saved in this browser.";
+  }
+}
+
+
+/* =========================================================
+   BUBBLE ASSISTANT
+   ========================================================= */
+
+const bubbleButton = document.getElementById("bubbleButton");
+const bubblePanel = document.getElementById("bubblePanel");
+
+bubbleButton.addEventListener("click", () => {
+  bubblePanel.classList.toggle("open");
+});
+
+function bubbleReply(topic) {
+  const message = document.getElementById("bubbleMessage");
+
+  const replies = {
+    characters: "THE CHARACTERS! Pomni, Jax, Ragatha, Gangle, Kinger, Zooble, Caine and ME! Click Characters to explore them!",
+    episodes: "THE EPISODES! There are nine main-series episodes. Head to the Episode Guide!",
+    sideshow: "SIDESHOW! A seven-episode mini-series! The first episode is The Train One!",
+    random: "SURPRISE! Let's find you a random circus resident!"
+  };
+
+  message.textContent = replies[topic] || "HELLO!";
+
+  if (topic === "random") {
+    randomCharacter();
+  }
+}
+
+
+/* =========================================================
+   INITIALIZE THE WEBSITE
+   ========================================================= */
+
+renderCharacters();
+renderEpisodes();
+renderSideshow();
+
+/* =========================================================
+   SUPABASE: SIGN-IN, OWNER / ADMIN AND COMMUNITY CHAT
+   ========================================================= */
+const OWNER_EMAIL = "fnaffan20171@gmail.com";
+const SUPABASE_URL = "https://aofqlajjyuxkbqcilzwh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B4HnpfrYRFRO5DFGt2l3Jw_dp0jYBf-";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null;
+let currentProfile = null;
+let chatChannel = null;
+
+const accountStatus = document.getElementById("accountStatus");
+const chatStatus = document.getElementById("chatStatus");
+function showAccountStatus(message) { accountStatus.textContent = message; }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
+async function loadCurrentProfile() {
+  if (!currentUser) { currentProfile = null; return; }
+  const { data, error } = await supabaseClient
+    .from("profiles").select("id, display_name, role").eq("id", currentUser.id).single();
+  if (error) {
+    currentProfile = null;
+    showAccountStatus("Your account is signed in, but the profile setup is not finished. Run the supplied Supabase setup SQL, then refresh.");
+    return;
+  }
+  currentProfile = data;
+}
+
+async function refreshAccountUI() {
+  const signedIn = !!currentUser;
+  document.getElementById("accountSignedOut").classList.toggle("hidden", signedIn);
+  document.getElementById("accountSignedIn").classList.toggle("hidden", !signedIn);
+  if (!signedIn) {
+    document.getElementById("adminPanel").classList.add("hidden");
+    chatStatus.textContent = "Sign in to send messages.";
+    document.getElementById("chatMessages").innerHTML = "<p>Sign in to load community chat.</p>";
+    if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
+    return;
+  }
+  const displayName = currentProfile?.display_name || currentUser.email;
+  document.getElementById("accountWelcome").textContent = "Welcome, " + displayName + "!";
+  document.getElementById("accountRole").textContent = "Your role: " + (currentProfile?.role || "member");
+  const canModerate = ["owner", "admin"].includes(currentProfile?.role);
+  document.getElementById("adminPanel").classList.toggle("hidden", !canModerate);
+  showAccountStatus("You're signed in. Have fun at the Hangout!");
+  if (currentProfile?.role === "owner") loadMemberList();
+  await loadChat();
+}
+
+async function signUp() {
+  const displayName = document.getElementById("signUpName").value.trim();
+  const email = document.getElementById("signUpEmail").value.trim().toLowerCase();
+  const password = document.getElementById("signUpPassword").value;
+  if (!displayName || !email || password.length < 8) {
+    showAccountStatus("Please enter a display name, a valid email, and a password with at least 8 characters."); return;
+  }
+  const button = document.getElementById("signUpButton");
+  button.disabled = true;
+  showAccountStatus("Creating your account...");
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email, password, options: { data: { display_name: displayName } }
+    });
+    if (error) throw error;
+    if (data.session) {
+      currentUser = data.user;
+      await loadCurrentProfile();
+      await refreshAccountUI();
+      showAccountStatus(email === OWNER_EMAIL ? "Your owner account is ready!" : "Your account was created successfully.");
+    } else {
+      showAccountStatus("Account created! Check your email for a confirmation link. Then come back and sign in.");
+    }
+  } catch (error) {
+    showAccountStatus("Sign-up problem: " + (error.message || "Please try again."));
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("signInEmail").value.trim().toLowerCase();
+  const password = document.getElementById("signInPassword").value;
+  if (!email || !password) {
+    showAccountStatus("Please enter your email and password first."); return;
+  }
+  const button = document.getElementById("signInButton");
+  button.disabled = true;
+  showAccountStatus("Signing in...");
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    currentUser = data.user;
+    await loadCurrentProfile();
+    await refreshAccountUI();
+    if (email === OWNER_EMAIL && currentProfile?.role !== "owner") {
+      showAccountStatus("Signed in, but owner setup is not finished yet. Please run the new Supabase setup SQL.");
+    }
+  } catch (error) {
+    showAccountStatus("Sign-in problem: " + (error.message || "Please check your email and password."));
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) { showAccountStatus(error.message); return; }
+  currentUser = null; currentProfile = null;
+  await refreshAccountUI();
+  showAccountStatus("You have signed out.");
+}
+
+document.getElementById("signUpButton").addEventListener("click", signUp);
+document.getElementById("signInButton").addEventListener("click", signIn);
+document.getElementById("signOutButton").addEventListener("click", signOut);
+
+async function loadMemberList() {
+  const list = document.getElementById("memberList");
+  if (currentProfile?.role !== "owner") return;
+  list.textContent = "Loading members...";
+  const { data, error } = await supabaseClient.from("profiles")
+    .select("id, display_name, role").order("display_name");
+  if (error) { list.textContent = "Couldn't load members: " + error.message; return; }
+  list.innerHTML = data.map(member => {
+    const name = escapeHTML(member.display_name || "Unnamed member");
+    const role = escapeHTML(member.role);
+    const controls = member.role === "owner" ? "<strong>Owner</strong>" :
+      `<button class="btn" data-user-id="${escapeHTML(member.id)}" data-new-role="${member.role === "admin" ? "member" : "admin"}">${member.role === "admin" ? "Remove Admin" : "Make Admin"}</button>`;
+    return `<div class="member-row"><span><strong>${name}</strong><br><small>${role}</small></span>${controls}</div>`;
+  }).join("") || "No members yet.";
+  list.querySelectorAll("button[data-user-id]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const { error: roleError } = await supabaseClient.rpc("set_member_role", {
+        target_user: button.dataset.userId, new_role: button.dataset.newRole
+      });
+      if (roleError) { showAccountStatus("Role update failed: " + roleError.message); return; }
+      showAccountStatus("Member role updated."); loadMemberList();
+    });
+  });
+}
+
+function renderChatMessages(messages) {
+  const box = document.getElementById("chatMessages");
+  if (!messages.length) { box.innerHTML = "<p>No messages yet. Start the conversation!</p>"; return; }
+  box.innerHTML = messages.map(message => {
+    const name = escapeHTML(message.profiles?.display_name || "Circus Fan");
+    const body = escapeHTML(message.content);
+    const date = new Date(message.created_at).toLocaleString();
+    return `<div class="chat-message"><strong>${name}</strong><small>${escapeHTML(date)}</small><div>${body}</div></div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function loadChat() {
+  if (!currentUser) return;
+  chatStatus.textContent = "Loading chat...";
+  const { data, error } = await supabaseClient.from("chat_messages")
+    .select("id, content, created_at, user_id, profiles(display_name)")
+    .order("created_at", { ascending: true }).limit(100);
+  if (error) { chatStatus.textContent = "Chat setup needed: " + error.message; return; }
+  renderChatMessages(data || []);
+  chatStatus.textContent = "You're in the community chat.";
+  if (chatChannel) await supabaseClient.removeChannel(chatChannel);
+  chatChannel = supabaseClient.channel("public-chat-room")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, async payload => {
+      const { data: fresh, error: freshError } = await supabaseClient.from("chat_messages")
+        .select("id, content, created_at, user_id, profiles(display_name)")
+        .order("created_at", { ascending: true }).limit(100);
+      if (!freshError) renderChatMessages(fresh || []);
+    }).subscribe();
+}
+
+document.getElementById("chatForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) { chatStatus.textContent = "Please sign in before sending a message."; return; }
+  const input = document.getElementById("chatInput");
+  const content = input.value.trim();
+  if (!content) return;
+  const send = document.getElementById("sendChatButton"); send.disabled = true;
+  const { error } = await supabaseClient.from("chat_messages").insert({ user_id: currentUser.id, content });
+  send.disabled = false;
+  if (error) { chatStatus.textContent = "Message wasn't sent: " + error.message; return; }
+  input.value = ""; chatStatus.textContent = "Message sent!";
+});
+
+(async function initializeSupabase() {
+  const { data } = await supabaseClient.auth.getSession();
+  currentUser = data.session?.user || null;
+  if (currentUser) await loadCurrentProfile();
+  await refreshAccountUI();
+  supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+    currentUser = session?.user || null;
+    if (currentUser) await loadCurrentProfile(); else currentProfile = null;
+    await refreshAccountUI();
+  });
+})();
+
+</script>
+
+</body>
+</html>

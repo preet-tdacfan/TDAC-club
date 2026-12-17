@@ -1,0 +1,663 @@
+
+/* =====================================================
+   THE AMAZING DIGITAL HANGOUT
+   COMPLETE WEBSITE DESIGN
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+/* -----------------------------
+   GLOBAL SETTINGS
+----------------------------- */
+
+:root {
+  --purple: #7138c8;
+  --dark-purple: #211044;
+  --pink: #ff65b8;
+  --blue: #57c9ff;
+  --cyan: #75edff;
+  --yellow: #ffe16a;
+  --white: #ffffff;
+  --light: #f7efff;
+  --text: #291747;
+  --gradient: linear-gradient(135deg, #ff65b8, #9a65ff, #57c9ff);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f7efff;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* -----------------------------
+   NAVIGATION
+----------------------------- */
+
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #211044;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 25px #16082b55;
+}
+
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: white;
+  white-space: nowrap;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.navbar nav a {
+  color: #e9dfff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--pink);
+}
+
+.login-button {
+  background: var(--gradient);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* -----------------------------
+   HOMEPAGE HERO
+----------------------------- */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 25px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 8, 48, 0.78),
+      rgba(39, 12, 72, 0.38)
+    ),
+    url("images/circus-background.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: white;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100px;
+  background: linear-gradient(transparent, #f7efff);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #ff65b855;
+  border: 1px solid #ffb4dc;
+  padding: 10px 24px;
+  border-radius: 30px;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(42px, 7vw, 85px);
+  line-height: 1.05;
+  font-weight: 700;
+  text-shadow: 0 5px 20px #0008;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #ff8acb,
+    #ffe16a,
+    #77e8ff,
+    #c99aff
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 25px auto;
+  color: #f4eaff;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 16px 28px;
+  border-radius: 35px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.primary-button {
+  background: var(--pink);
+  color: white;
+}
+
+.secondary-button {
+  background: white;
+  color: var(--dark-purple);
+}
+
+/* -----------------------------
+   WELCOME STRIP
+----------------------------- */
+
+.welcome-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 24px;
+  background: var(--gradient);
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* -----------------------------
+   GENERAL SECTIONS
+----------------------------- */
+
+.content-section {
+  padding: 100px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 55px;
+}
+
+.section-heading > span {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 12px 0;
+  color: var(--dark-purple);
+}
+
+.section-heading p {
+  color: #796b8c;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.dark-section {
+  background: #211044;
+  color: white;
+}
+
+.dark-section .section-heading h2 {
+  color: white;
+}
+
+.dark-section .section-heading p {
+  color: #d4c3ec;
+}
+
+.dark-section .section-heading > span {
+  color: var(--pink);
+}
+
+/* -----------------------------
+   CHARACTER GRID
+----------------------------- */
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.character-card {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 25px;
+  box-shadow: 0 8px 30px #44236c16;
+  border: 2px solid #eee2ff;
+  min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px #7138c830;
+}
+
+/* ALL CHARACTER PHOTOS HAVE IDENTICAL DIMENSIONS */
+
+.character-picture {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  object-position: center;
+  background: linear-gradient(145deg, #eee2ff, #dcd2ff);
+  padding: 10px;
+}
+
+.character-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 25px;
+  color: var(--dark-purple);
+  margin: 20px 10px 8px;
+}
+
+.character-card p {
+  color: #786b89;
+  font-size: 14px;
+  padding: 0 15px;
+  min-height: 42px;
+  line-height: 1.5;
+}
+
+.character-card a {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--purple);
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 12px 18px;
+  border-radius: 25px;
+}
+
+.bubble-card {
+  border-color: #a6eaff;
+}
+
+/* -----------------------------
+   FEATURE CARDS
+----------------------------- */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  color: var(--text);
+  border: 1px solid #e9ddff;
+  box-shadow: 0 8px 25px #0000000d;
+  min-width: 0;
+}
+
+.dark-section .feature-card {
+  background: #321b56;
+  color: white;
+  border-color: #533477;
+}
+
+.feature-icon {
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient);
+  color: white;
+  border-radius: 17px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.feature-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #82748f;
+}
+
+.dark-section .feature-card p {
+  color: #d2c4e5;
+}
+
+/* -----------------------------
+   FAN ZONE
+----------------------------- */
+
+.fan-section {
+  background:
+    radial-gradient(circle at 10% 20%, #ffb5df66, transparent 30%),
+    radial-gradient(circle at 90% 80%, #8adfff66, transparent 30%),
+    #f7efff;
+}
+
+/* -----------------------------
+   SEARCH
+----------------------------- */
+
+.search-section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.search-box {
+  display: flex;
+  max-width: 650px;
+  margin: auto;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px 22px;
+  border: 2px solid #ded0f5;
+  border-radius: 30px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+.search-box input:focus {
+  border-color: var(--purple);
+}
+
+.search-box button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: var(--purple);
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#searchResults {
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+/* -----------------------------
+   BUBBLE ASSISTANT
+----------------------------- */
+
+.bubble-assistant {
+  position: fixed;
+  right: 30px;
+  bottom: 25px;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble-button {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background: #8beaff;
+  box-shadow: 0 5px 25px #0004;
+  overflow: hidden;
+  cursor: pointer;
+  animation: bubbleFloat 3s ease-in-out infinite;
+}
+
+.bubble-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bubble-message {
+  max-width: 240px;
+  padding: 15px 20px;
+  border-radius: 20px 20px 5px 20px;
+  background: white;
+  color: var(--dark-purple);
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 5px 25px #0002;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* -----------------------------
+   FOOTER
+----------------------------- */
+
+footer {
+  text-align: center;
+  background: #16092c;
+  color: #cbbbe2;
+  padding: 55px 20px;
+}
+
+.footer-logo {
+  font-family: 'Fredoka', sans-serif;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+footer p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+/* -----------------------------
+   RESPONSIVE TABLET
+----------------------------- */
+
+@media (max-width: 1050px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -----------------------------
+   RESPONSIVE MOBILE
+----------------------------- */
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 18px 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .navbar nav {
+    gap: 13px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 80px 20px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .content-section {
+    padding: 70px 20px;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .character-picture {
+    height: 210px;
+  }
+
+  .character-card h3 {
+    font-size: 21px;
+  }
+
+  .character-card p {
+    font-size: 12px;
+  }
+
+  .character-card a {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 20px;
+  }
+
+  .welcome-strip {
+    gap: 15px;
+    font-size: 11px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .bubble-assistant {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .bubble-button {
+    width: 70px;
+    height: 70px;
+  }
+}
